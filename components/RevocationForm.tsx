@@ -2,13 +2,14 @@
 
 import { useState, type FormEvent } from "react";
 import { legal, site } from "@/lib/content";
+import { supabase } from "@/lib/session";
 
 // Botón de arrepentimiento (Resolución 424/2020): sin cuenta ni explicaciones, y con un código de trámite.
-// Por ahora el pedido sale por mail al vendedor; con Supabase activo se guarda además en la base.
+// El pedido se guarda en la base (lo ve Agus en el panel) y además sale por mail al vendedor.
 export default function RevocationForm() {
   const [code, setCode] = useState<string | null>(null);
 
-  const send = (e: FormEvent<HTMLFormElement>) => {
+  const send = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const d = new FormData(e.currentTarget);
     const c = `AR-${Date.now().toString(36).toUpperCase()}`;
@@ -21,6 +22,11 @@ export default function RevocationForm() {
       `Fecha de compra: ${d.get("date")}`,
       `Comentario: ${d.get("note") || "-"}`,
     ].join("\n");
+    // Queda registrado en el panel (/admin → Arrepentimientos); además sale por mail si hay uno cargado.
+    await supabase()?.from("revocations").insert({
+      code: c, name: String(d.get("name")), email: String(d.get("email")).toLowerCase(), dni: String(d.get("dni")),
+      item: String(d.get("item")), purchase_date: String(d.get("date")) || null, note: String(d.get("note") || "") || null,
+    });
     if (legal.email.includes("@")) {
       location.href = `mailto:${legal.email}?subject=${encodeURIComponent(`Arrepentimiento de compra ${c}`)}&body=${encodeURIComponent(body)}`;
     }

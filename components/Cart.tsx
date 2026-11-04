@@ -2,10 +2,9 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { products, site } from "@/lib/content";
-import { addToCart, cartCount, setQty, useCart } from "@/lib/cart";
+import { addToCart, cartCount, clearCart, setQty, useCart } from "@/lib/cart";
 import { checkSession, supabase } from "@/lib/session";
-
-const money = (n: number) => n.toLocaleString("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 });
+import { money, startPayment, useCatalog } from "@/lib/catalog";
 const byId = (id: string) => products.items.find((p) => p.id === id);
 
 export function AddToCart({ id }: { id: string }) {
@@ -25,12 +24,28 @@ export default function Cart() {
   const ref = useRef<HTMLDialogElement>(null);
   const [delivery, setDelivery] = useState<"retiro" | "envio">("retiro");
   const [note, setNote] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const catalog = useCatalog();
   const count = cartCount(cart);
-  const lines = Object.entries(cart).map(([id, qty]) => ({ p: byId(id)!, qty })).filter((l) => l.p);
-  const priced = lines.every((l) => l.p.amount > 0);
-  const total = lines.reduce((a, l) => a + l.p.amount * l.qty, 0);
+  // Precio: el de la base (lo edita Agus en /admin); si todavía no hay, el provisorio de content.ts.
+  const lines = Object.entries(cart).map(([id, qty]) => ({ p: byId(id)!, qty, c: catalog.get(id) })).filter((l) => l.p)
+    .map((l) => ({ ...l, amount: l.c?.price || l.p.amount, paused: l.c ? !l.c.active : false }));
+  const priced = lines.every((l) => l.amount > 0);
+  const total = lines.reduce((a, l) => a + l.amount * l.qty, 0);
 
   const open = () => { setNote(null); ref.current?.showModal(); };
+
+  // Vuelta de Mercado Pago (/tienda/?pago=ok|pendiente|error).
+  useEffect(() => {
+    const pago = new URLSearchParams(location.search).get("pago");
+    if (!pago) return;
+    if (pago === "ok") clearCart();
+    setNote(pago === "ok" ? "¡Gracias! Recibimos tu pago. Te escribimos para coordinar la entrega."
+      : pago === "pendiente" ? "Tu pago quedó pendiente. Cuando se acredite, te avisamos por mail."
+      : "El pago no se completó. Tu carrito sigue guardado: podés probar de nuevo.");
+    ref.current?.showModal();
+    history.replaceState(null, "", location.pathname);
+  }, []);
 
   const finish = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -38,8 +53,16 @@ export default function Cart() {
     if (!sb) { setNote("El pago online de la tienda se habilita pronto. Mientras tanto, pedí tus productos por Instagram."); return; }
     const state = await checkSession();
     if (state !== "ok") { location.assign("/crear-cuenta/?next=/tienda/"); return; }
-    // TODO: crear la preferencia de Mercado Pago con los ítems y los datos de entrega.
-    setNote("El pago con Mercado Pago se habilita en los próximos días. Tu carrito queda guardado.");
+    const f = new FormData(e.currentTarget);
+    setBusy(true); setNote(null);
+    const err = await startPayment({
+      kind: "tienda",
+      items: lines.map((l) => ({ id: l.p.id, qty: l.qty })),
+      delivery: delivery === "envio"
+        ? { type: "envio", name: f.get("name"), phone: f.get("phone"), address: f.get("address"), city: f.get("city"), zip: f.get("zip") }
+        : { type: "retiro" },
+    });
+    if (err) { setNote(err); setBusy(false); }
   };
 
   return (
@@ -57,16 +80,16 @@ export default function Cart() {
           </div>
 
           {lines.length === 0 ? (
-            <p className="t-note t-soft cart-empty">Todavía no agregaste productos.</p>
+            <p className={note ? "auth-msg cart-empty" : "t-note t-soft cart-empty"} role={note ? "status" : undefined}>{note ?? "Todavía no agregaste productos."}</p>
           ) : (
             <form className="cart-body" onSubmit={finish}>
               <ul className="cart-lines">
-                {lines.map(({ p, qty }) => (
+                {lines.map(({ p, qty, amount, paused }) => (
                   <li key={p.id} className="cart-line">
                     <img src={p.image} alt="" width={64} height={80} />
                     <div>
                       <p className="cart-name">{p.name}</p>
-                      <p className="t-note t-soft">{p.amount ? money(p.amount) : p.price}</p>
+                      <p className="t-note t-soft">{paused ? "Sin stock por ahora" : amount ? money(amount) : p.price}</p>
                     </div>
                     <div className="cart-qty" role="group" aria-label={`Cantidad de ${p.name}`}>
                       <button type="button" onClick={() => setQty(p.id, qty - 1)} aria-label="Uno menos">−</button>
@@ -100,7 +123,7 @@ export default function Cart() {
                 <strong>{priced ? money(total) : "[$XX.XXX]"}</strong>
               </div>
               {note && <p className="auth-msg" role="status">{note} {note.includes("Instagram") && <a href={site.instagram} target="_blank" rel="noopener noreferrer">Abrir Instagram</a>}</p>}
-              <button className="btn" type="submit"><span className="btn-label">Finalizar compra</span></button>
+              <button className="btn" type="submit" disabled={busy || lines.some((l) => l.paused)}><span className="btn-label">{busy ? "Abriendo Mercado Pago…" : "Pagar con Mercado Pago"}</span></button>
               <p className="t-note t-soft">Para comprar necesitás una cuenta. Pagás con Mercado Pago.</p>
             </form>
           )}

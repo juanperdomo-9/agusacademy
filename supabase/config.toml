@@ -1,0 +1,5 @@
+project_id = "agus-martin-academy"
+
+# Solo lo que cambia respecto de lo normal: el aviso de Mercado Pago no trae sesión de alumno.
+[functions.webhook-mp]
+verify_jwt = false

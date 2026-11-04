@@ -1,5 +1,6 @@
 import { products } from "@/lib/content";
 import { AddToCart } from "@/components/Cart";
+import LivePrice from "@/components/LivePrice";
 
 export default function Products() {
   return (
@@ -26,7 +27,7 @@ export default function Products() {
               <p className="t-body">{p.text}</p>
               <p className="t-note t-soft">{p.specs.join(" · ")}</p>
               <div className="product-buy">
-                <span className="t-headline">{p.price}</span>
+                <span className="t-headline"><LivePrice id={p.id} fallback={p.price} /></span>
                 <AddToCart id={p.id} />
               </div>
             </div>

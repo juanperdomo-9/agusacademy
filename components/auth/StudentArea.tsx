@@ -14,6 +14,7 @@ export default function StudentArea() {
   const [view, setView] = useState<View>("loading");
   const [email, setEmail] = useState("");
   const [devices, setDevices] = useState<Device[]>([]);
+  const [notice, setNotice] = useState<string | null>(null);
 
   useEffect(() => {
     const sb = supabase();
@@ -39,6 +40,18 @@ export default function StudentArea() {
       setEmail(user.user?.email ?? "");
       setDevices((devs as Device[]) ?? []);
       setView(owns ? "course" : "buy");
+      // Vuelta de Mercado Pago: el aviso del pago puede tardar unos segundos; se consulta hasta que llega el acceso.
+      const pago = new URLSearchParams(location.search).get("pago");
+      if (pago) history.replaceState(null, "", location.pathname);
+      if (owns || !pago) return;
+      setNotice(pago === "ok" ? "Pago recibido. Estamos activando tu curso…" : pago === "pendiente" ? "Tu pago quedó pendiente. Cuando se acredite, el curso aparece acá solo." : "El pago no se completó. Podés intentarlo de nuevo.");
+      if (pago !== "ok" && pago !== "pendiente") return;
+      for (let i = 0; i < 20 && alive; i++) {
+        await new Promise((r) => setTimeout(r, 3000));
+        const { data: now } = await sb.rpc("has_course");
+        if (now) { setNotice(null); setView("course"); return; }
+      }
+      if (alive) setNotice("Tu pago está en proceso. Si en unos minutos no ves el curso, escribinos por Instagram.");
     })();
 
     const timer = setInterval(verify, 60_000);
@@ -67,6 +80,7 @@ export default function StudentArea() {
     <div className="student">
       <div className="student-head">
         <p className="t-label t-soft">{email}</p>
+        {notice && <p className="auth-msg" role="status">{notice}</p>}
         {view === "buy" && <h1 className="auth-title">Todavía no tenés el curso.</h1>}
         {view === "buy" && (
           <>

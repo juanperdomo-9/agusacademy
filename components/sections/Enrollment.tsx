@@ -1,4 +1,5 @@
 import { enrollment, offerFacts, hero, site } from "@/lib/content";
+import LivePrice from "@/components/LivePrice";
 import Countdown from "@/components/Countdown";
 
 // La ficha de inscripción: papel hueso, precio grande, lo que incluye y la compra.
@@ -9,8 +10,8 @@ export default function Enrollment() {
       <div className="enroll-grid">
         <div className="enroll-price">
           <h2 id="enroll-title" className="t-display">{enrollment.title}</h2>
-          <p className="t-note t-soft">Precio normal <span className="price-before">{enrollment.priceBefore}</span></p>
-          <p className="enroll-amount">{enrollment.priceNow}</p>
+          <p className="t-note t-soft">Precio normal <span className="price-before"><LivePrice id="curso" before fallback={enrollment.priceBefore} /></span></p>
+          <p className="enroll-amount"><LivePrice id="curso" fallback={enrollment.priceNow} /></p>
           <Countdown label={hero.countdownLabel} />
         </div>
         <div className="enroll-detail">
