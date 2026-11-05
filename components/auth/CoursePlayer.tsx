@@ -2,15 +2,55 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { modules, allLessons } from "@/lib/lessons";
+import { supabase } from "@/lib/session";
 
-const KEY = "ama-progress";
 type Progress = { seen: string[]; last?: string };
 
-// El progreso por ahora vive en el navegador. Con Supabase activo pasa a la base (así se ve en celular y compu).
+// El progreso vive en la cuenta (Supabase: lesson_progress y course_state), así se ve igual en el celular y en la compu.
+// El navegador guarda una copia para que la pantalla aparezca al instante y para la muestra sin cuenta.
+let KEY = "ama-progress";
+let uid: string | null = null;
 function load(): Progress {
   try { return JSON.parse(localStorage.getItem(KEY) || "") as Progress; } catch { return { seen: [] }; }
 }
 function save(p: Progress) { try { localStorage.setItem(KEY, JSON.stringify(p)); } catch { /* modo privado */ } }
+
+// Escrituras a la cuenta: no frenan la pantalla; si fallan (sin conexión), queda la copia local y se sube la próxima vez.
+const remote = {
+  seen(id: string, on: boolean) {
+    const sb = supabase();
+    if (!sb || !uid) return;
+    if (on) sb.from("lesson_progress").upsert({ user_id: uid, lesson_id: id }).then(() => {});
+    else sb.from("lesson_progress").delete().eq("user_id", uid).eq("lesson_id", id).then(() => {});
+  },
+  last(id: string) {
+    const sb = supabase();
+    if (!sb || !uid) return;
+    sb.from("course_state").upsert({ user_id: uid, last_lesson: id, updated_at: new Date().toISOString() }).then(() => {});
+  },
+};
+
+// Junta lo de la cuenta con lo guardado en este navegador y sube lo que falte.
+async function sync(local: Progress): Promise<Progress> {
+  const sb = supabase();
+  if (!sb) return local;
+  const { data } = await sb.auth.getSession();
+  const user = data.session?.user;
+  if (!user) return local;
+  uid = user.id;
+  KEY = `ama-progress:${user.id}`;
+  const mine = load();
+  const [{ data: rows }, { data: state }] = await Promise.all([
+    sb.from("lesson_progress").select("lesson_id"),
+    sb.from("course_state").select("last_lesson").maybeSingle(),
+  ]);
+  const remoteSeen = new Set((rows ?? []).map((r: { lesson_id: string }) => r.lesson_id));
+  const missing = mine.seen.filter((id) => !remoteSeen.has(id));
+  if (missing.length) await sb.from("lesson_progress").upsert(missing.map((lesson_id) => ({ user_id: user.id, lesson_id })));
+  const merged = { seen: [...new Set([...remoteSeen, ...mine.seen])], last: state?.last_lesson ?? mine.last };
+  save(merged);
+  return merged;
+}
 
 // El curso por dentro: video, datos de la clase, anterior/siguiente y el temario con lo visto.
 export default function CoursePlayer() {
@@ -19,11 +59,14 @@ export default function CoursePlayer() {
 
   // Retoma donde quedó el alumno (o la clase del link #c-02-03).
   useEffect(() => {
-    const p = load();
-    setProgress(p);
     const fromHash = location.hash.startsWith("#c-") ? location.hash.slice(3) : null;
-    const start = [fromHash, p.last].find((id) => id && allLessons.some((l) => l.id === id));
-    if (start) setCurrent(start);
+    const apply = (p: Progress) => {
+      setProgress(p);
+      const start = [fromHash, p.last].find((id) => id && allLessons.some((l) => l.id === id));
+      if (start) setCurrent(start);
+    };
+    apply(load());
+    sync(load()).then(apply).catch(() => {});
   }, []);
 
   const i = allLessons.findIndex((l) => l.id === current);
@@ -37,18 +80,23 @@ export default function CoursePlayer() {
   const open = (id: string) => {
     setCurrent(id);
     update({ ...progress, last: id });
+    remote.last(id);
     history.replaceState(null, "", `#c-${id}`);
     document.querySelector(".player-video")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
   const toggleSeen = () => {
     const s = new Set(seen);
-    if (s.has(lesson.id)) s.delete(lesson.id); else s.add(lesson.id);
+    const on = !s.has(lesson.id);
+    if (on) s.add(lesson.id); else s.delete(lesson.id);
     update({ ...progress, seen: [...s] });
+    remote.seen(lesson.id, on);
   };
   const goNext = () => {
     if (!next) return;
     const s = new Set(seen); s.add(lesson.id);
     setProgress({ seen: [...s], last: next.id }); save({ seen: [...s], last: next.id });
+    if (!seen.has(lesson.id)) remote.seen(lesson.id, true);
+    remote.last(next.id);
     setCurrent(next.id);
     history.replaceState(null, "", `#c-${next.id}`);
     document.querySelector(".player-video")?.scrollIntoView({ behavior: "smooth", block: "start" });

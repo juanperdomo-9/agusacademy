@@ -22,6 +22,7 @@ export default function PortfolioPage() {
           <span className="t-label header-name">Agus Martín Academy</span>
         </a>
         <nav className="header-index" aria-label="Portafolio">
+          <a href="/mi-curso/" className="t-label header-login">Mi curso</a>
           <HeaderCountdown />
           <a href={site.checkoutUrl} className="header-cta t-label"><span className="btn-label">Inscribirme</span></a>
         </nav>

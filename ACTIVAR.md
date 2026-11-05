@@ -10,7 +10,7 @@ donde dice **Vos** o **Agus**, hay que hacerlo con la cuenta propia (contraseña
 2. **Vos** · *Project Settings → API*: pasale a Claude la **Project URL** y la clave **anon public** (son públicas).
 3. **Claude** · carga esas dos claves en `render.yaml` y sube: Render vuelve a publicar con las cuentas activas.
 4. **Claude** (con tu sesión de Supabase abierta en el navegador de la app) · *SQL Editor*: corre en orden
-   `supabase/migrations/0001_alumnos_sesiones.sql`, `0002_panel_admin.sql` y `0003_pagos_pedidos.sql`.
+   `supabase/migrations/0001_alumnos_sesiones.sql`, `0002_panel_admin.sql`, `0003_pagos_pedidos.sql` y `0004_progreso.sql`.
 5. **Claude** · *Authentication → URL Configuration*: Site URL = la URL de la web; Redirect URLs = `<url>/ingresar/` y `<url>/nueva-clave/`.
 6. **Vos** · creás tu cuenta en la web (`/crear-cuenta/`) y confirmás el mail. **Claude** te da permiso de admin:
    `insert into admins (user_id) select id from auth.users where email = 'tu@mail.com';` (y lo mismo para Agus).

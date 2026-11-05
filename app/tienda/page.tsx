@@ -21,6 +21,7 @@ export default function TiendaPage() {
           <span className="t-label header-name">{site.brand}</span>
         </a>
         <nav className="header-index" aria-label="Tienda">
+          <a href="/mi-curso/" className="t-label header-login">Mi curso</a>
           <HeaderCountdown />
           <a href={site.checkoutUrl} className="header-cta t-label"><span className="btn-label">Inscribirme</span></a>
         </nav>
