@@ -214,8 +214,8 @@ export const faq = {
   items: [
     { q: "¿Necesito experiencia previa?", a: "[Respuesta a confirmar con Agus.]" },
     { q: "¿Qué herramientas necesito?", a: "[Lista mínima de herramientas.]" },
-    { q: "¿Cuánto tiempo tengo acceso?", a: "[De por vida / plazo a confirmar.]" },
-    { q: "¿Cómo se paga?", a: "[Mercado Pago, cuotas: a confirmar.]" },
+    { q: "¿Cuánto tiempo tengo acceso?", a: "De por vida. Pagás una sola vez y entrás con tu cuenta cuando quieras, desde el celular o la compu (hasta dos dispositivos)." },
+    { q: "¿Cómo se paga?", a: "Con Mercado Pago: tarjeta de crédito o débito, o dinero en tu cuenta. Con crédito podés pagar en cuotas, según lo que ofrezca Mercado Pago para tu tarjeta. Para comprar creás una cuenta en la web, así el curso queda a tu nombre." },
     { q: "¿Lo puedo ver desde el celular?", a: "Sí, las clases se ven desde cualquier dispositivo con internet." },
     { q: "¿Hay garantía?", a: "[A confirmar.]" },
   ],
