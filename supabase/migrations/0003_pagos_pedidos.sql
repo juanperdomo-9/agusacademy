@@ -11,12 +11,12 @@ create table if not exists public.catalog (
   active boolean not null default true,             -- false = pausado (sin stock)
   updated_at timestamptz not null default now()
 );
-insert into public.catalog (id, kind, name) values
-  ('curso', 'curso', 'Curso online Agus Martín Academy'),
-  ('polvo-texturizador', 'producto', 'Polvo texturizador'),
-  ('agua-marina', 'producto', 'Agua Marina'),
-  ('cera-mate', 'producto', 'Cera mate'),
-  ('crema-rizos', 'producto', 'Crema de peinar rizos')
+insert into public.catalog (id, kind, name, price, price_before) values
+  ('curso', 'curso', 'Curso online Agus Martín Academy', 40000, 80000),
+  ('polvo-texturizador', 'producto', 'Polvo texturizador', 0, null),
+  ('agua-marina', 'producto', 'Agua Marina', 0, null),
+  ('cera-mate', 'producto', 'Cera mate', 0, null),
+  ('crema-rizos', 'producto', 'Crema de peinar rizos', 0, null)
 on conflict (id) do nothing;
 
 create table if not exists public.orders (

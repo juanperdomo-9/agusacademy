@@ -15,9 +15,9 @@ export const site = {
 // Datos del vendedor para las páginas legales y el pie. PROVISORIO: los completa Agus.
 export const legal = {
   owner: "[Nombre o razón social]",
-  cuit: "[CUIT]",
-  address: "[Domicilio]",
-  email: "[mail de contacto]",
+  cuit: "20-43400940-6",
+  address: "Calle 509 entre 9 bis y 10",
+  email: "agustinbarbero12345@gmail.com",
   updated: "27 de octubre de 2026",
 };
 
@@ -35,8 +35,8 @@ export const sections = [
 
 // Seis datos fijos de la oferta: se repiten igual junto a cada botón de compra.
 export const offerFacts = [
-  "[$XX.XXX] pago único",
-  "Acceso [de por vida]",
+  "$40.000 pago único",
+  "Acceso de por vida",
   "[X] h de video",
   "6 módulos",
   "Certificado",
@@ -143,9 +143,9 @@ export const extras = {
   title: "Lo que te llevás.",
   lead: "Además de los seis módulos, el curso suma esto. Al completar el método, el certificado lleva tu nombre.",
   items: [
-    { name: "[Comunidad privada]", detail: "[Grupo de alumnos con Agus para mostrar avances y sacarte dudas.]" },
-    { name: "[Material descargable]", detail: "[Guías para tener a mano en la silla: peines, ángulos y pasos de cada corte.]" },
-    { name: "Certificado", detail: "[Cómo se obtiene y qué valida: a confirmar con Agus.]" },
+    { name: "Grupo de WhatsApp", detail: "Grupo de alumnos con Agus para mostrar tus avances y sacarte dudas." },
+    { name: "Material de estudio", detail: "Material para repasar lo que ves en cada clase y tenerlo a mano en la silla." },
+    { name: "Certificado", detail: "Cuando terminás todas las clases, recibís el certificado con tu nombre." },
   ],
   certificate: {
     kind: "Certificado de finalización",
@@ -161,11 +161,11 @@ export const extras = {
 export const agus = {
   title: "Quién te enseña.",
   story: [
-    "[Historia de Agus: cómo empezó a cortar y en qué año.]",
-    "[Un momento difícil y cómo lo atravesó.]",
-    "[Por qué empezó a enseñar y qué quiere para sus alumnos.]",
+    "Arranqué a cortar a los 14 años.",
+    "Uno de los momentos más duros de mi vida fue atravesar muchas necesidades: llegar al punto de no tener para comer y tener que salir a luchar día a día para ganarme el pan. También sufrí mucho cuando me quebré el brazo. Fueron etapas muy difíciles que me marcaron y me hicieron más fuerte.",
+    "Empecé a enseñar porque quería compartir lo que fui aprendiendo en el camino y ayudar a otros a crecer. Me gusta ver cómo alguien empieza desde cero, aprende y encuentra en esta profesión una oportunidad para salir adelante, tal como lo hice yo.",
   ],
-  quote: "[Una frase que Agus repite siempre a sus alumnos.]",
+  quote: "Crean en ustedes, que todo llega.",
   // Datos públicos de su Instagram (vistos el 2026-10-15): confirmar con Agus antes de publicar.
   tour: {
     title: "De gira.",
@@ -200,11 +200,11 @@ export const students = {
 
 export const enrollment = {
   title: "Inscripción.",
-  priceNow: "[$XX.XXX]",
-  priceBefore: "[$XX.XXX]",
+  priceNow: "$40.000",
+  priceBefore: "$80.000",
   includesLabel: "Qué incluye",
-  guarantee: "[Garantía a confirmar: días y condiciones.]",
-  payment: "[Pago con Mercado Pago: a confirmar.]",
+  guarantee: "Tenés 10 días corridos para arrepentirte de la compra, como marca la ley.",
+  payment: "Pagás con Mercado Pago: tarjeta de crédito o débito, o dinero en cuenta.",
   cta: "Inscribirme ahora",
 };
 
@@ -212,11 +212,11 @@ export const faq = {
   title: "Preguntas.",
   more: "¿Otra duda? Escribile a Agus",
   items: [
-    { q: "¿Necesito experiencia previa?", a: "[Respuesta a confirmar con Agus.]" },
-    { q: "¿Qué herramientas necesito?", a: "[Lista mínima de herramientas.]" },
+    { q: "¿Necesito experiencia previa?", a: "No. El curso arranca desde cero: herramientas, cómo se agarra cada una y el paso a paso de cada corte." },
+    { q: "¿Qué herramientas necesito?", a: "Para arrancar, peine y tijera. Lo demás lo vas sumando a medida que avanzás." },
     { q: "¿Cuánto tiempo tengo acceso?", a: "De por vida. Pagás una sola vez y entrás con tu cuenta cuando quieras, desde el celular o la compu (hasta dos dispositivos)." },
     { q: "¿Cómo se paga?", a: "Con Mercado Pago: tarjeta de crédito o débito, o dinero en tu cuenta. Con crédito podés pagar en cuotas, según lo que ofrezca Mercado Pago para tu tarjeta. Para comprar creás una cuenta en la web, así el curso queda a tu nombre." },
     { q: "¿Lo puedo ver desde el celular?", a: "Sí, las clases se ven desde cualquier dispositivo con internet." },
-    { q: "¿Hay garantía?", a: "[A confirmar.]" },
+    { q: "¿Hay garantía?", a: "No hay garantía de satisfacción. Lo que sí tenés, por ley, son 10 días corridos desde la compra para arrepentirte con el botón de arrepentimiento, y te devolvemos el total." },
   ],
 };
