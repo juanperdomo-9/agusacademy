@@ -14,7 +14,7 @@ export const site = {
 
 // Datos del vendedor para las páginas legales y el pie. PROVISORIO: los completa Agus.
 export const legal = {
-  owner: "[Nombre o razón social]",
+  owner: "Agus Martín",
   cuit: "20-43400940-6",
   address: "Calle 509 entre 9 bis y 10",
   email: "agustinbarbero12345@gmail.com",
@@ -37,7 +37,7 @@ export const sections = [
 export const offerFacts = [
   "$40.000 pago único",
   "Acceso de por vida",
-  "[X] h de video",
+  "Grupo de WhatsApp",
   "6 módulos",
   "Certificado",
   "Desde el celular",
@@ -78,8 +78,8 @@ export const course = {
   ],
   modules: [
     // `src` provisorio: fotos del Instagram. Sin `src`, la pieza se arma tipográfica.
-    { n: "01", name: "Fundamentos", detail: "Herramientas, peines, lectura del cabello y del cráneo." },
-    { n: "02", name: "Low fade", detail: "La transición limpia desde cero, sin escalones.", src: "/provisorio/corte-01.jpg", focus: "50% 45%" },
+    { n: "01", name: "Burst fade", detail: "El burst fade completo, paso a paso, filmado en la silla.", src: "/provisorio/corte-01.jpg", focus: "50% 45%" },
+    { n: "02", name: "Low fade", detail: "La transición limpia desde cero, sin escalones." },
     { n: "03", name: "Mid y high fade", detail: "Subir la línea sin perder la forma.", src: "/provisorio/corte-03.jpg", focus: "50% 40%" },
     { n: "04", name: "Tijera y textura", detail: "Conectar arriba con los costados.", src: "/provisorio/corte-02.jpg", focus: "50% 22%" },
     { n: "05", name: "Perfilado y barba", detail: "Líneas, contornos y simetría." },
@@ -92,7 +92,7 @@ export const products = {
   title: "Productos.",
   lead: "Texturizadores, ceras y cremas Forma Essent para terminar cada corte.",
   // Precio en pesos para el carrito. 0 = todavía sin precio (se muestra `price`, que va entre corchetes).
-  pickup: "[Dirección del local para retirar]",
+  pickup: "Coordinamos el lugar y el horario por WhatsApp después de la compra.",
   shippingNote: "El costo del envío se calcula según tu zona y te lo confirmamos antes de pagar.",
   items: [
     {
@@ -150,7 +150,7 @@ export const extras = {
   certificate: {
     kind: "Certificado de finalización",
     placeholder: "Tu nombre",
-    body: "completó los seis módulos del Método Agus Martín: fundamentos, fade, tijera, perfilado y terminación.",
+    body: "completó todas las clases del Método Agus Martín.",
     signer: "Agus Martín",
     signerRole: "Formador",
     seal: "Método completo",
@@ -177,7 +177,7 @@ export const agus = {
     facts: [
       { value: "13", label: "ciudades en la gira de seminarios" },
       { value: "15,8 mil", label: "personas siguen su trabajo en Instagram" },
-      { value: "[X]", label: "años cortando" },
+      { value: "14", label: "años tenía cuando empezó a cortar" },
     ],
   },
 };
@@ -189,7 +189,6 @@ export const students = {
   video: { src: "/alumnos/bauti.mp4", poster: "/alumnos/bauti.jpg", name: "Bauti", role: "Alumno de la academia" },
   items: [
     { name: "Bauti", city: "Alumno de la academia", text: "Arranqué hace dos semanas y estoy cortando de lo mejor. La verdad, me está saliendo todo." },
-    ...[2, 3].map((i) => ({ name: `[Alumno ${i}]`, city: "[Ciudad]", text: "[Testimonio real, con permiso del alumno.]" })),
   ],
   // Fotos reales de seminarios, del portfolio de Agus.
   photos: [

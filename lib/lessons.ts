@@ -6,7 +6,6 @@ export type Lesson = { id: string; title: string; minutes: number; youtube: stri
 export type Module = { n: string; name: string; lessons: Lesson[] };
 
 const DEMO: Record<string, string[]> = {
-  "01": ["Herramientas y preparación", "Peines, tijeras y máquinas", "Lectura del cabello", "Lectura del cráneo"],
   "02": ["La guía cero", "Primera transición", "Borrar escalones", "Corte completo low fade"],
   "03": ["Subir la línea", "Mid fade paso a paso", "High fade paso a paso", "Errores comunes"],
   "04": ["Tijera sobre peine", "Texturizado", "Conectar arriba con los costados"],
@@ -14,10 +13,17 @@ const DEMO: Record<string, string[]> = {
   "06": ["Detalle final", "Styling con producto", "La foto para tus redes"],
 };
 
+// Clases ya confirmadas por Agus (título y minutos reales).
+const REAL: Record<string, { title: string; minutes: number }[]> = {
+  "01": [{ title: "Burst fade paso a paso", minutes: 20 }],
+};
+
 export const modules: Module[] = course.modules.map((m) => ({
   n: m.n,
   name: m.name,
-  lessons: (DEMO[m.n] ?? []).map((title, i) => ({ id: `${m.n}-${String(i + 1).padStart(2, "0")}`, title, minutes: 8 + ((i * 7 + Number(m.n) * 3) % 14), youtube: "" })),
+  lessons: REAL[m.n]
+    ? REAL[m.n].map((l, i) => ({ id: `${m.n}-${String(i + 1).padStart(2, "0")}`, ...l, youtube: "" }))
+    : (DEMO[m.n] ?? []).map((title, i) => ({ id: `${m.n}-${String(i + 1).padStart(2, "0")}`, title, minutes: 8 + ((i * 7 + Number(m.n) * 3) % 14), youtube: "" })),
 }));
 
 export const allLessons = modules.flatMap((m) => m.lessons.map((l) => ({ ...l, module: m })));
