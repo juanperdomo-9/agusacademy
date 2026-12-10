@@ -51,7 +51,7 @@ export const hero = {
   secondary: "Ver los 6 módulos",
   countdownLabel: "Reservá tu lugar en los próximos",
   // Dato público del afiche de su gira en Instagram (visto el 2026-10-15). Confirmar con Agus.
-  proof: "Formador en 13 ciudades",
+  proof: "Formador en 21 provincias",
 };
 
 export const work = {
@@ -170,12 +170,14 @@ export const agus = {
   tour: {
     title: "De gira.",
     lead: "Seminarios en vivo por Argentina. La gira 2026 ya está completa.",
+    // Provincias de la gira (pedido de Agus: todas menos Tierra del Fuego y Entre Ríos).
     cities: [
-      "Tres Arroyos", "Corrientes", "San Juan", "Córdoba", "Jujuy", "Salta", "Rosario",
-      "Saladillo", "Tucumán", "Formosa", "La Pampa", "Neuquén", "Río Negro",
+      "Buenos Aires", "Catamarca", "Chaco", "Chubut", "Córdoba", "Corrientes", "Formosa",
+      "Jujuy", "La Pampa", "La Rioja", "Mendoza", "Misiones", "Neuquén", "Río Negro",
+      "Salta", "San Juan", "San Luis", "Santa Cruz", "Santa Fe", "Santiago del Estero", "Tucumán",
     ],
     facts: [
-      { value: "13", label: "ciudades en la gira de seminarios" },
+      { value: "21", label: "provincias en la gira de seminarios" },
       { value: "15,8 mil", label: "personas siguen su trabajo en Instagram" },
       { value: "14", label: "años tenía cuando empezó a cortar" },
     ],
