@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
-import { checkSession, supabase } from "@/lib/session";
+import { checkSession, signOut, supabase } from "@/lib/session";
+import { LoginForm } from "@/components/auth/AuthForms";
 import { money } from "@/lib/catalog";
 
 type Student = { email: string; has_account: boolean; created_at: string | null; enrolled_at: string | null; source: string | null; payment_id: string | null; devices: number; last_seen: string | null };
@@ -56,7 +57,7 @@ function downloadCsv(rows: Student[]) {
 }
 
 export default function AdminPanel() {
-  const [view, setView] = useState<"loading" | "forbidden" | "ready">("loading");
+  const [view, setView] = useState<"loading" | "login" | "forbidden" | "ready">("loading");
   const [demo, setDemo] = useState(false);
   const [tab, setTab] = useState<Tab>("resumen");
   const [students, setStudents] = useState<Student[]>([]);
@@ -94,7 +95,7 @@ export default function AdminPanel() {
     }
     (async () => {
       const state = await checkSession();
-      if (state !== "ok") return location.replace("/ingresar/?next=/admin/");
+      if (state !== "ok") { setView("login"); return; }
       const { data: ok } = await sb.rpc("is_admin");
       if (!ok) { setView("forbidden"); return; }
       refresh();
@@ -164,7 +165,14 @@ export default function AdminPanel() {
   const newRev = revocations.filter((r) => r.status === "nuevo");
 
   if (view === "loading") return <p className="auth-lead">Cargando el panel…</p>;
-  if (view === "forbidden") return <div className="auth-card"><h1 className="auth-title">Sin acceso.</h1><p className="auth-lead">Esta cuenta no tiene permiso de administración.</p></div>;
+  if (view === "login") return <LoginForm title="Panel." lead="Entrá con tu cuenta de administrador." to="/admin/" />;
+  if (view === "forbidden") return (
+    <div className="auth-card">
+      <h1 className="auth-title">Sin acceso.</h1>
+      <p className="auth-lead">Esta cuenta no tiene permiso de administración.</p>
+      <button type="button" className="btn" onClick={async () => { await signOut(); location.reload(); }}><span className="btn-label">Entrar con otra cuenta</span></button>
+    </div>
+  );
 
   const tabs: [Tab, string, number?][] = [
     ["resumen", "Resumen"],

@@ -63,16 +63,17 @@ function Field({ label, ...input }: { label: string } & React.InputHTMLAttribute
 const Email = () => <Field label="Mail" name="email" type="email" autoComplete="email" inputMode="email" required />;
 const s = (d: FormData, k: string) => String(d.get(k) ?? "");
 
-export function LoginForm() {
+// `to`: a dónde va después de entrar (el panel lo usa para quedarse en /admin/).
+export function LoginForm({ title = "Ingresar.", lead = "Entrá con tu mail y contraseña.", to }: { title?: string; lead?: string; to?: string } = {}) {
   const q = useNextQuery();
   return (
     <Form
-      title="Ingresar."
-      lead="Entrá con tu mail y contraseña."
+      title={title}
+      lead={lead}
       submit="Ingresar"
       onSubmit={async (d) => {
         const error = await signIn(s(d, "email"), s(d, "password"));
-        if (!error) location.assign(nextPath() ?? "/mi-curso/");
+        if (!error) { if (to) location.replace(to); else location.assign(nextPath() ?? "/mi-curso/"); }
         return { error };
       }}
       foot={<>
