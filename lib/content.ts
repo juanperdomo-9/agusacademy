@@ -16,7 +16,7 @@ export const site = {
 export const legal = {
   owner: "Agus Martín",
   cuit: "20-43400940-6",
-  address: "Calle 509 entre 9 bis y 10",
+  address: "Calle 509 entre 9 bis y 10, Ringuelet, La Plata, Buenos Aires",
   email: "agustinbarbero12345@gmail.com",
   updated: "27 de octubre de 2026",
 };
