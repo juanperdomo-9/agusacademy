@@ -3,8 +3,9 @@
 // La web es estática: todo corre en el navegador con la clave pública (anon); la seguridad la ponen RLS y las funciones.
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
-const URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+// Valores públicos del proyecto (no son secretos). Las variables de entorno los pisan si existen.
+const URL = process.env.NEXT_PUBLIC_SUPABASE_URL || "https://dtbntysgitlgydmfgvfk.supabase.co";
+const KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "sb_publishable_fIKSStON6mbme8HIgTPcOg_ufwyF3cJ";
 const DEVICE = "ama-device";
 const TOKEN = "ama-session";
 

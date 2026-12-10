@@ -13,11 +13,11 @@ services:
       # Next.js 16 necesita Node 20.9 o más.
       - key: NODE_VERSION
         value: "22"
-      # Cuentas de alumnos (Supabase). Se cargan a mano en Render → Environment; sin ellas el login queda desactivado.
+      # Cuentas de alumnos (Supabase). Son datos públicos: la seguridad la ponen RLS y las funciones.
       - key: NEXT_PUBLIC_SUPABASE_URL
-        sync: false
+        value: https://dtbntysgitlgydmfgvfk.supabase.co
       - key: NEXT_PUBLIC_SUPABASE_ANON_KEY
-        sync: false
+        value: sb_publishable_fIKSStON6mbme8HIgTPcOg_ufwyF3cJ
     headers:
       # Los archivos de _next/static tienen hash en el nombre: se pueden cachear para siempre.
       - path: /_next/static/*
