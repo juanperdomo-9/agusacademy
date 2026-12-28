@@ -1,8 +1,8 @@
 import { course } from "@/lib/content";
 
-// Clases del curso. PROVISORIO: títulos y duraciones de muestra hasta que Agus pase el temario real.
-// `youtube` es el ID del video oculto (lo que va después de "v=" en el link). Vacío = clase todavía sin video.
-export type Lesson = { id: string; title: string; minutes: number; youtube: string };
+// Clases del curso. Los módulos en DEMO son PROVISORIOS hasta que Agus pase el temario real.
+// Los videos NO van acá (este archivo es público): están en Supabase, tabla lesson_videos, por id de clase.
+export type Lesson = { id: string; title: string; length: string; vertical: boolean };
 export type Module = { n: string; name: string; lessons: Lesson[] };
 
 const DEMO: Record<string, string[]> = {
@@ -13,17 +13,27 @@ const DEMO: Record<string, string[]> = {
   "06": ["Detalle final", "Styling con producto", "La foto para tus redes"],
 };
 
-// Clases ya confirmadas por Agus (título y minutos reales).
-const REAL: Record<string, { title: string; minutes: number }[]> = {
-  "01": [{ title: "Burst fade paso a paso", minutes: 20 }],
+// Clases ya confirmadas por Agus: título y duración real del video (min:seg). Son verticales salvo `wide`.
+const REAL: Record<string, { title: string; length: string; wide?: boolean }[]> = {
+  "01": [
+    { title: "Estructura con tijera de pulir", length: "0:56" },
+    { title: "Fade", length: "6:41", wide: true },
+    { title: "Pulido con tijera", length: "2:06" },
+    { title: "Navajeo sobre mi blanco", length: "0:41" },
+    { title: "Shaver sobre mi blanco", length: "0:59" },
+    { title: "Maquillaje en el corte", length: "1:13" },
+    { title: "Diseño en corte", length: "1:27" },
+  ],
 };
+
+const lessonId = (n: string, i: number) => `${n}-${String(i + 1).padStart(2, "0")}`;
 
 export const modules: Module[] = course.modules.map((m) => ({
   n: m.n,
   name: m.name,
   lessons: REAL[m.n]
-    ? REAL[m.n].map((l, i) => ({ id: `${m.n}-${String(i + 1).padStart(2, "0")}`, ...l, youtube: "" }))
-    : (DEMO[m.n] ?? []).map((title, i) => ({ id: `${m.n}-${String(i + 1).padStart(2, "0")}`, title, minutes: 8 + ((i * 7 + Number(m.n) * 3) % 14), youtube: "" })),
+    ? REAL[m.n].map((l, i) => ({ id: lessonId(m.n, i), title: l.title, length: l.length, vertical: !l.wide }))
+    : (DEMO[m.n] ?? []).map((title, i) => ({ id: lessonId(m.n, i), title, length: `${8 + ((i * 7 + Number(m.n) * 3) % 14)} min`, vertical: false })),
 }));
 
 export const allLessons = modules.flatMap((m) => m.lessons.map((l) => ({ ...l, module: m })));

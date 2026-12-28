@@ -52,10 +52,22 @@ async function sync(local: Progress): Promise<Progress> {
   return merged;
 }
 
+// ID de YouTube de cada clase. La base solo los entrega a quien tiene el curso (o a un administrador).
+async function loadVideos(): Promise<Record<string, string>> {
+  const sb = supabase();
+  if (!sb) return {};
+  const { data, error } = await sb.from("lesson_videos").select("lesson_id,youtube");
+  if (error) throw error;
+  return Object.fromEntries((data ?? []).map((v: { lesson_id: string; youtube: string }) => [v.lesson_id, v.youtube]));
+}
+
 // El curso por dentro: video, datos de la clase, anterior/siguiente y el temario con lo visto.
 export default function CoursePlayer() {
   const [progress, setProgress] = useState<Progress>({ seen: [] });
   const [current, setCurrent] = useState(allLessons[0].id);
+  const [videos, setVideos] = useState<Record<string, string> | "loading" | "error">("loading");
+
+  useEffect(() => { loadVideos().then(setVideos).catch(() => setVideos("error")); }, []);
 
   // Retoma donde quedó el alumno (o la clase del link #c-02-03).
   useEffect(() => {
@@ -71,6 +83,7 @@ export default function CoursePlayer() {
 
   const i = allLessons.findIndex((l) => l.id === current);
   const lesson = allLessons[i];
+  const video = typeof videos === "string" ? undefined : videos[lesson.id];
   const prev = allLessons[i - 1];
   const next = allLessons[i + 1];
   const seen = useMemo(() => new Set(progress.seen), [progress]);
@@ -107,25 +120,26 @@ export default function CoursePlayer() {
   return (
     <div className="player">
       <div className="player-main">
-        <div className="player-video">
-          {lesson.youtube ? (
+        <div className="player-video" data-vertical={(video && lesson.vertical) || undefined}>
+          {video ? (
             <iframe
               key={lesson.id}
-              src={`https://www.youtube-nocookie.com/embed/${lesson.youtube}?rel=0&modestbranding=1&playsinline=1`}
+              src={`https://www.youtube-nocookie.com/embed/${video}?rel=0&modestbranding=1&playsinline=1`}
               title={lesson.title}
               allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen"
+              referrerPolicy="strict-origin-when-cross-origin"
               allowFullScreen
             />
           ) : (
             <div className="player-empty">
               <img src="/brand/monograma-hueso.png" alt="" width={447} height={427} />
-              <p className="t-note t-soft">El video de esta clase se carga cuando esté subido.</p>
+              <p className="t-note t-soft">{videos === "loading" ? "Cargando video…" : videos === "error" ? "No pudimos cargar el video. Recargá la página." : "El video de esta clase se carga cuando esté subido."}</p>
             </div>
           )}
         </div>
 
         <div className="player-info">
-          <p className="t-label t-soft">Módulo {lesson.module.n} · Clase {inModule} de {lesson.module.lessons.length} · {lesson.minutes} min</p>
+          <p className="t-label t-soft">Módulo {lesson.module.n} · Clase {inModule} de {lesson.module.lessons.length} · {lesson.length}</p>
           <h1 className="player-title">{lesson.title}</h1>
           <div className="player-actions">
             <button type="button" className="player-prev t-label" onClick={() => prev && open(prev.id)} disabled={!prev}>← Anterior</button>
@@ -161,7 +175,7 @@ export default function CoursePlayer() {
                     <button type="button" className="player-lesson" aria-current={l.id === current ? "true" : undefined} onClick={() => open(l.id)}>
                       <span className="player-check" data-on={seen.has(l.id)} aria-label={seen.has(l.id) ? "Vista" : "Sin ver"} />
                       <span className="player-lesson-title">{l.title}</span>
-                      <span className="t-note t-soft">{l.minutes} min</span>
+                      <span className="t-note t-soft">{l.length}</span>
                     </button>
                   </li>
                 ))}
