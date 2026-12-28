@@ -6,6 +6,8 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const ok = (msg = "ok") => new Response(msg, { status: 200 });
+// Si la base falla se responde error a propósito: MP vuelve a mandar el aviso y nadie queda pagado sin acceso.
+const retry = () => new Response("reintentar", { status: 500 });
 
 const STATUS: Record<string, string> = {
   approved: "pagado",
@@ -49,25 +51,31 @@ Deno.serve(async (req) => {
   if (!orderId) return ok("sin pedido");
 
   const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
-  const { data: order } = await db.from("orders").select("*").eq("id", orderId).maybeSingle();
+  const { data: order, error: readError } = await db.from("orders").select("*").eq("id", orderId).maybeSingle();
+  if (readError) return retry();
   if (!order) return ok("pedido desconocido");
+  // Un mismo pedido puede tener varios intentos: si ya se pagó con otro pago, el aviso tardío de un intento rechazado no lo pisa.
+  if (order.status === "pagado" && order.mp_payment_id && order.mp_payment_id !== String(pay.id)) return ok("ya pagado");
 
   let status = STATUS[pay.status] ?? "pendiente";
   // Si lo cobrado no alcanza el total del pedido, no se da acceso: queda para revisar a mano.
   if (status === "pagado" && Number(pay.transaction_amount) + 0.5 < Number(order.total)) status = "revisar";
 
-  await db.from("orders").update({
+  const { error: orderError } = await db.from("orders").update({
     status,
     mp_payment_id: String(pay.id),
     paid_at: status === "pagado" ? order.paid_at ?? new Date().toISOString() : order.paid_at,
     shipping: status === "pagado" && order.kind === "tienda" && !order.shipping ? "preparando" : order.shipping,
   }).eq("id", order.id);
+  if (orderError) return retry();
 
   if (order.kind === "curso") {
     if (status === "pagado") {
-      await db.from("enrollments").upsert({ email: order.email, source: "mercadopago", payment_id: String(pay.id) }, { onConflict: "email" });
+      const { error } = await db.from("enrollments").upsert({ email: order.email, source: "mercadopago", payment_id: String(pay.id) }, { onConflict: "email" });
+      if (error) return retry();
     } else if (status === "reembolsado") {
-      await db.from("enrollments").delete().eq("email", order.email).eq("payment_id", String(pay.id));
+      const { error } = await db.from("enrollments").delete().eq("email", order.email).eq("payment_id", String(pay.id));
+      if (error) return retry();
     }
   }
   return ok();
