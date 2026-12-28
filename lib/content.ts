@@ -204,6 +204,8 @@ export const enrollment = {
   priceNow: "$40.000",
   priceBefore: "$80.000",
   includesLabel: "Qué incluye",
+  // Qué se puede ver hoy: actualizar a medida que se suben módulos (y sacar cuando estén los 6).
+  available: "El módulo 1 ya está disponible. Los otros 5 se suman a tu cuenta a medida que salen, incluidos en el precio.",
   guarantee: "Tenés 10 días corridos para arrepentirte de la compra, como marca la ley.",
   payment: "Pagás con Mercado Pago: tarjeta de crédito o débito, o dinero en cuenta.",
   cta: "Inscribirme ahora",

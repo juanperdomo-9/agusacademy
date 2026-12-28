@@ -21,6 +21,7 @@ export default function Enrollment() {
           </ol>
           <a className="btn btn--dark enroll-cta" href={site.checkoutUrl}><span className="btn-label">{enrollment.cta}</span></a>
           <div className="enroll-notes">
+            <p className="t-note">{enrollment.available}</p>
             <p className="t-note t-soft">{enrollment.guarantee}</p>
             <p className="t-note t-soft">{enrollment.payment}</p>
           </div>

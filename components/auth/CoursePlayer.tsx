@@ -133,7 +133,7 @@ export default function CoursePlayer() {
           ) : (
             <div className="player-empty">
               <img src="/brand/monograma-hueso.png" alt="" width={447} height={427} />
-              <p className="t-note t-soft">{videos === "loading" ? "Cargando video…" : videos === "error" ? "No pudimos cargar el video. Recargá la página." : "El video de esta clase se carga cuando esté subido."}</p>
+              <p className="t-note t-soft">{videos === "loading" ? "Cargando video…" : videos === "error" ? "No pudimos cargar el video. Recargá la página." : "Esta clase se suma pronto."}</p>
             </div>
           )}
         </div>

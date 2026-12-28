@@ -39,6 +39,7 @@ export default function Checkout() {
         <span>Curso online · {course.modules.length} módulos · acceso de por vida</span>
         <strong>{priceText(curso, enrollment.priceNow)}</strong>
       </div>
+      <p className="t-note">{enrollment.available}</p>
       {view === "off" ? (
         <p className="auth-lead">{NOT_CONFIGURED} Escribinos por <a href={site.instagram} target="_blank" rel="noopener noreferrer">Instagram</a> para inscribirte.</p>
       ) : (
