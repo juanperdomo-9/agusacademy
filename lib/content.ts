@@ -78,7 +78,7 @@ export const course = {
   ],
   modules: [
     // `src` provisorio: fotos del Instagram. Sin `src`, la pieza se arma tipográfica.
-    { n: "01", name: "Burst fade", detail: "El burst fade completo, paso a paso, filmado en la silla.", src: "/provisorio/corte-01.jpg", focus: "50% 45%" },
+    { n: "01", name: "Burst fade", detail: "El burst fade completo, paso a paso, filmado en la silla.", src: "/modulos/modulo-01.jpg", focus: "45% 40%" },
     { n: "02", name: "Low fade", detail: "La transición limpia desde cero, sin escalones." },
     { n: "03", name: "Mid y high fade", detail: "Subir la línea sin perder la forma.", src: "/provisorio/corte-03.jpg", focus: "50% 40%" },
     { n: "04", name: "Tijera y textura", detail: "Conectar arriba con los costados.", src: "/provisorio/corte-02.jpg", focus: "50% 22%" },
