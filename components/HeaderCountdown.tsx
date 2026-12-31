@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { site } from "@/lib/content";
 import { secondsLeft } from "@/lib/offerTimer";
 
-// Contador compacto para la barra: el mismo final que el del hero (30 minutos por visita).
+// Contador compacto para la barra: el mismo final que el del hero (site.offerMinutes por visita).
 export default function HeaderCountdown() {
   const [left, setLeft] = useState<number | null>(null);
 

@@ -9,7 +9,7 @@ export const site = {
   instagram: "https://www.instagram.com/agusmartiin_/",
   checkoutUrl: "/comprar/", // pide sesión iniciada y ahí se paga con Mercado Pago
   // Minutos de la cuenta regresiva: arranca de nuevo en cada visita (pedido de Agus).
-  offerMinutes: 30,
+  offerMinutes: 5,
 };
 
 // Datos del vendedor para las páginas legales y el pie. PROVISORIO: los completa Agus.
@@ -35,7 +35,7 @@ export const sections = [
 
 // Seis datos fijos de la oferta: se repiten igual junto a cada botón de compra.
 export const offerFacts = [
-  "$40.000 pago único",
+  "$42.500 pago único",
   "Acceso de por vida",
   "Grupo de WhatsApp",
   "6 módulos",
@@ -201,7 +201,7 @@ export const students = {
 
 export const enrollment = {
   title: "Inscripción.",
-  priceNow: "$40.000",
+  priceNow: "$42.500",
   priceBefore: "$80.000",
   includesLabel: "Qué incluye",
   // Qué se puede ver hoy: actualizar a medida que se suben módulos (y sacar cuando estén los 6).

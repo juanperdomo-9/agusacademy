@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { secondsLeft } from "@/lib/offerTimer";
 
-// Cuenta regresiva de la oferta (30 minutos por visita, ver lib/offerTimer.ts).
+// Cuenta regresiva de la oferta (site.offerMinutes por visita, ver lib/offerTimer.ts).
 export default function Countdown({ label }: { label: string }) {
   const [left, setLeft] = useState<number | undefined>(undefined);
 
