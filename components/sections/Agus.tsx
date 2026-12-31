@@ -23,7 +23,9 @@ export default function Agus() {
           <blockquote className="agus-quote">{agus.quote}</blockquote>
           <div className="agus-shop">
             <p className="t-label t-soft">{agus.shop.label}</p>
-            <img src={agus.shop.logo} alt={agus.shop.name} width={agus.shop.w} height={agus.shop.h} loading="lazy" />
+            <a href={agus.shop.instagram} target="_blank" rel="noopener noreferrer" aria-label={`${agus.shop.name} en Instagram`}>
+              <img src={agus.shop.logo} alt="" width={agus.shop.w} height={agus.shop.h} loading="lazy" />
+            </a>
           </div>
           <a className="btn btn--ghost agus-portfolio" href="/portfolio/">
             <span className="btn-label">Ver portfolio</span>

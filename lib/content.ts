@@ -167,7 +167,7 @@ export const agus = {
   ],
   quote: "Crean en ustedes, que todo llega.",
   // Barbería de Agus: logo sin fondo, claro sobre oscuro.
-  shop: { label: "Su barbería", name: "Prime Academia", logo: "/brand/prime-academia.webp", w: 951, h: 332 },
+  shop: { label: "Su barbería", name: "Prime Academia", instagram: "https://www.instagram.com/priimesalon/", logo: "/brand/prime-academia.webp", w: 951, h: 332 },
   // Datos públicos de su Instagram (vistos el 2026-10-15): confirmar con Agus antes de publicar.
   tour: {
     title: "De gira.",

@@ -477,7 +477,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .agus-story { grid-column: 8 / -1; display: grid; gap: var(--s6); align-content: start; }
 .agus-story .t-display { margin-bottom: var(--s4); }
 .agus-shop { display: grid; gap: var(--s4); justify-items: start; margin-top: var(--s4); padding-top: var(--s6); border-top: 1px solid var(--rule-dark); }
-.agus-shop img { width: min(100%, 260px); height: auto; }
+.agus-shop a { display: block; width: min(100%, 260px); transition: opacity var(--t-hover) var(--ease-out); }
+.agus-shop a:hover { opacity: .75; }
+.agus-shop img { display: block; width: 100%; height: auto; }
 .agus-portfolio { justify-self: start; margin-top: var(--s4); }
 .agus-quote {
   margin-top: var(--s6);
