@@ -166,6 +166,8 @@ export const agus = {
     "Empecé a enseñar porque quería compartir lo que fui aprendiendo en el camino y ayudar a otros a crecer. Me gusta ver cómo alguien empieza desde cero, aprende y encuentra en esta profesión una oportunidad para salir adelante, tal como lo hice yo.",
   ],
   quote: "Crean en ustedes, que todo llega.",
+  // Barbería de Agus: logo sin fondo, claro sobre oscuro.
+  shop: { label: "Su barbería", name: "Prime Academia", logo: "/brand/prime-academia.webp", w: 951, h: 332 },
   // Datos públicos de su Instagram (vistos el 2026-10-15): confirmar con Agus antes de publicar.
   tour: {
     title: "De gira.",

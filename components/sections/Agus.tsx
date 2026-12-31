@@ -21,6 +21,10 @@ export default function Agus() {
           <h2 id="agus-title" className="t-display">{agus.title}</h2>
           {agus.story.map((p) => <p key={p} className="t-body">{p}</p>)}
           <blockquote className="agus-quote">{agus.quote}</blockquote>
+          <div className="agus-shop">
+            <p className="t-label t-soft">{agus.shop.label}</p>
+            <img src={agus.shop.logo} alt={agus.shop.name} width={agus.shop.w} height={agus.shop.h} loading="lazy" />
+          </div>
           <a className="btn btn--ghost agus-portfolio" href="/portfolio/">
             <span className="btn-label">Ver portfolio</span>
           </a>
